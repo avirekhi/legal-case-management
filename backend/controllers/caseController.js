@@ -1,9 +1,4 @@
-const Case = require("../models/Case");
-const Hearing = require("../models/Hearing");
 
-// @desc    Get all cases (supports search & filter)
-// @route   GET /api/cases?search=&status=&caseType=
-// @access  Private
 const Case = require("../models/Case");
 const Hearing = require("../models/Hearing");
 const Lawyer = require("../models/Lawyer");
