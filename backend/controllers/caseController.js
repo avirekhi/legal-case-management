@@ -1,4 +1,3 @@
-
 const Case = require("../models/Case");
 const Hearing = require("../models/Hearing");
 const Lawyer = require("../models/Lawyer");

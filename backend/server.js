@@ -12,15 +12,21 @@ connectDB();
 const app = express();
 
 // Middleware
+// Middleware
+const allowedOrigins = [
+  "https://legal-case-management-gilt.vercel.app",
+  "http://localhost:3000",
+  process.env.CLIENT_URL,
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:3000",
+    origin: allowedOrigins,
     credentials: true,
   })
 );
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
 // Health check
 app.get("/", (req, res) => {
   res.json({ message: "Legal Case Management System API is running" });

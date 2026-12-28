@@ -1,12 +1,10 @@
+import Icon from "../components/Icon";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getStatsApi } from "../api/services";
 import StatusBadge from "../components/StatusBadge";
-import { useAuth } from "../context/AuthContext";
-import { isLawyer } from "../utils/permissions";
 
 const Dashboard = () => {
-  const { user } = useAuth();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -46,22 +44,10 @@ const Dashboard = () => {
     <div className="page-container">
       <div className="page-header">
         <div>
-          <h1>{isLawyer(user) ? "My Dashboard" : "Dashboard"}</h1>
-          <p>
-            {isLawyer(user)
-              ? "Overview of your assigned cases and hearings"
-              : "Overview of your firm's cases, clients, and hearings"}
-          </p>
+          <h1>Dashboard</h1>
+          <p>Overview of your firm's cases, clients, and hearings</p>
         </div>
       </div>
-
-      {stats?.noLawyerProfileFound && (
-        <div className="alert alert-danger">
-          No Lawyer record matches your account's email yet, so no cases are
-          showing. Ask an admin to add a Lawyer record using the same email
-          address as your login.
-        </div>
-      )}
 
       {error && <div className="alert alert-danger">{error}</div>}
 
@@ -69,42 +55,42 @@ const Dashboard = () => {
         <>
           <div className="stats-grid">
             <div className="stat-card">
-              <div className="stat-icon blue">📁</div>
+              <div className="stat-icon blue"><Icon name="folder" /></div>
               <div>
                 <div className="stat-value">{stats.totalCases}</div>
                 <div className="stat-label">Total Cases</div>
               </div>
             </div>
             <div className="stat-card">
-              <div className="stat-icon amber">⚡</div>
+              <div className="stat-icon amber"><Icon name="clock" /></div>
               <div>
                 <div className="stat-value">{stats.activeCases}</div>
                 <div className="stat-label">Active Cases</div>
               </div>
             </div>
             <div className="stat-card">
-              <div className="stat-icon green">✅</div>
+              <div className="stat-icon green"><Icon name="check" /></div>
               <div>
                 <div className="stat-value">{stats.closedCases}</div>
                 <div className="stat-label">Closed Cases</div>
               </div>
             </div>
             <div className="stat-card">
-              <div className="stat-icon purple">👥</div>
+              <div className="stat-icon purple"><Icon name="users" /></div>
               <div>
                 <div className="stat-value">{stats.totalClients}</div>
                 <div className="stat-label">Total Clients</div>
               </div>
             </div>
             <div className="stat-card">
-              <div className="stat-icon gold">⚖️</div>
+              <div className="stat-icon gold"><Icon name="scale" /></div>
               <div>
                 <div className="stat-value">{stats.totalLawyers}</div>
                 <div className="stat-label">Total Lawyers</div>
               </div>
             </div>
             <div className="stat-card">
-              <div className="stat-icon red">📅</div>
+              <div className="stat-icon red"><Icon name="calendar" /></div>
               <div>
                 <div className="stat-value">{stats.upcomingHearings}</div>
                 <div className="stat-label">Upcoming Hearings</div>

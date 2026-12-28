@@ -1,16 +1,14 @@
 import { NavLink } from "react-router-dom";
+import Icon from "./Icon";
 import { useAuth } from "../context/AuthContext";
-import { isAdmin } from "../utils/permissions";
 
 const navItems = [
-  { to: "/dashboard", icon: "📊", label: "Dashboard" },
-  { to: "/cases", icon: "📁", label: "Cases" },
-  { to: "/clients", icon: "👥", label: "Clients" },
-  { to: "/lawyers", icon: "⚖️", label: "Lawyers" },
-  { to: "/hearings", icon: "📅", label: "Hearings" },
+  { to: "/dashboard", icon: "grid", label: "Dashboard" },
+  { to: "/cases", icon: "folder", label: "Cases" },
+  { to: "/clients", icon: "users", label: "Clients" },
+  { to: "/lawyers", icon: "scale", label: "Lawyers" },
+  { to: "/hearings", icon: "calendar", label: "Hearings" },
 ];
-
-const adminOnlyNavItems = [{ to: "/users", icon: "🔐", label: "Users" }];
 
 const Sidebar = ({ open, onClose }) => {
   const { user, logout } = useAuth();
@@ -24,8 +22,6 @@ const Sidebar = ({ open, onClose }) => {
         .toUpperCase()
     : "U";
 
-  const items = isAdmin(user) ? [...navItems, ...adminOnlyNavItems] : navItems;
-
   return (
     <>
       <aside className={`sidebar ${open ? "open" : ""}`}>
@@ -35,14 +31,14 @@ const Sidebar = ({ open, onClose }) => {
         </div>
 
         <nav className="sidebar-nav">
-          {items.map((item) => (
+          {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               onClick={onClose}
               className={({ isActive }) => (isActive ? "active" : "")}
             >
-              <span className="sidebar-icon">{item.icon}</span>
+              <span className="sidebar-icon"><Icon name={item.icon} /></span>
               {item.label}
             </NavLink>
           ))}
